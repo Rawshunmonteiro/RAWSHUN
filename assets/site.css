@@ -147,3 +147,49 @@ html[data-motion=off] .reveal{opacity:1;translate:none;transition:none}
 @media(max-height:500px){
   .viewer img{height:calc(100dvh - 140px)}
 }
+
+/* Motion refinement — retain the existing scroll choreography and artwork. */
+html[data-motion-engine=smooth][data-motion=on] .reel-window{overflow:clip}
+html[data-motion-engine=smooth][data-motion=on] .reel-track{will-change:transform}
+html[data-motion-engine=smooth][data-motion=on] .hero-art,
+html[data-motion-engine=smooth][data-motion=on] .hero-title,
+html[data-motion-engine=smooth][data-motion=on] .silver .art,
+html[data-motion-engine=smooth][data-motion=on] .crossing{backface-visibility:hidden}
+html[data-motion-engine=smooth][data-motion=on] .reveal.motion-ready{
+  opacity:0;
+  translate:0 45px;
+  transition:opacity .7s ease,translate .95s cubic-bezier(.18,.8,.3,1);
+}
+html[data-motion-engine=smooth][data-motion=on] .reveal.motion-ready.visible,
+html[data-motion-engine=smooth][data-motion=on] .reveal.motion-ready:focus-within{
+  opacity:1;translate:0 0;
+}
+/* Blur is a brief focus transition, not a permanent or scroll-driven filter. */
+html[data-motion-engine=smooth][data-motion=on] .reveal.motion-ready.visible .art img{
+  animation:art-focus .8s cubic-bezier(.2,.72,.2,1) backwards;
+}
+html[data-motion-engine=smooth][data-motion=on] .reveal.motion-ready:focus-within .art img{
+  animation:none;filter:none;
+}
+@keyframes art-focus{from{filter:blur(7px)}to{filter:blur(0px)}}
+html[data-motion-engine=smooth][data-motion=on] .hero-art img{
+  animation:float 7s ease-in-out infinite alternate,hero-focus 1.2s cubic-bezier(.2,.7,.2,1) backwards;
+}
+@keyframes hero-focus{from{opacity:.28;filter:blur(12px)}to{opacity:1;filter:blur(0px)}}
+html[data-motion-engine=smooth][data-motion=on] .hero-title{
+  animation:title-focus .9s cubic-bezier(.22,.75,.25,1) backwards;
+}
+@keyframes title-focus{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0px)}}
+html[data-motion-engine=smooth][data-motion=off] .reel-track,
+html[data-motion-engine=smooth][data-motion=off] .hero-title{transform:none!important;animation:none}
+html[data-motion-engine=smooth][data-motion=off] .reveal .art img,
+html[data-motion-engine=smooth][data-motion=off] .hero-art img{animation:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+  html[data-motion-engine=smooth] .reveal .art img,
+  html[data-motion-engine=smooth] .hero-title,
+  html[data-motion-engine=smooth] .hero-art img{animation:none!important;filter:none!important}
+}
+@media(hover:none){
+  .art:hover img{transform:none}
+  .hero-art:hover{filter:none}
+}
